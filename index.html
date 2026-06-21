@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+    
+    <!-- React 18 & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #0ea5e9;
+            --accent-hover: #38bdf8;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h1, h2, h3 { color: var(--text-primary); }
+        h1 { font-size: 3rem; margin-bottom: 0.5rem; letter-spacing: -0.025em; }
+        .hero-title { color: var(--accent); font-size: 1.5rem; font-weight: 500; margin-bottom: 1.5rem; }
+        .hero-bio { color: var(--text-secondary); font-size: 1.125rem; max-width: 600px; }
+        
+        section { margin-top: 5rem; }
+        .section-title { 
+            font-size: 1.75rem; 
+            margin-bottom: 2rem; 
+            display: inline-block;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .skill-chip {
+            background-color: var(--surface);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .skill-chip:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            border-left: 2px solid var(--border);
+            padding-left: 2rem;
+            margin-left: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+        .timeline-item {
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 0.25rem;
+            width: 0.875rem;
+            height: 0.875rem;
+            background: var(--bg);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+        }
+        .timeline-role { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .timeline-company { color: var(--accent); font-weight: 500; }
+        .timeline-period { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem; display: block; }
+        .timeline-desc { color: var(--text-secondary); }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
+            height: 100%;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+        .project-name { font-size: 1.25rem; margin-bottom: 0.75rem; }
+        .project-desc { color: var(--text-secondary); margin-bottom: 1.5rem; flex-grow: 1; }
+        .project-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: color 0.2s;
+        }
+        .project-link:hover {
+            color: var(--accent-hover);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 6rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-text { color: var(--text-secondary); font-size: 0.875rem; }
+        .social-links { display: flex; gap: 1rem; }
+        .social-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+        .social-link:hover { color: var(--accent); }
+
+        /* Loader */
+        .loader-container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--surface);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 1rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Utility */
+        .error-banner {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.25rem; }
+            .container { padding: 2rem 1.5rem; }
+            footer { flex-direction: column; text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Fallback data in case resume.json doesn't exist yet
+        const defaultData = {
+            personal: {
+                name: "Alex Developer",
+                title: "Software Engineer",
+                bio: "I build accessible, responsive, and performant web applications. Passionate about modern web technologies and creating great user experiences.",
+                github: "https://github.com",
+                linkedin: "https://linkedin.com"
+            },
+            skills: [
+                "JavaScript", "TypeScript", "React", "Node.js", "HTML/CSS", 
+                "Python", "SQL", "Git", "Docker", "AWS"
+            ],
+            experience: [
+                {
+                    id: 1,
+                    role: "Senior Frontend Engineer",
+                    company: "Tech Innovations Inc.",
+                    period: "2021 - Present",
+                    description: "Lead the development of the core customer-facing application using React and TypeScript. Improved performance by 40% and mentored junior developers."
+                },
+                {
+                    id: 2,
+                    role: "Software Developer",
+                    company: "Digital Solutions Ltd.",
+                    period: "2018 - 2021",
+                    description: "Developed and maintained multiple full-stack web applications. Implemented RESTful APIs and integrated third-party payment gateways."
+                }
+            ],
+            projects: [
+                {
+                    id: 1,
+                    name: "E-Commerce Dashboard",
+                    description: "A comprehensive dashboard for e-commerce vendors to track sales, inventory, and analytics in real-time.",
+                    link: "#"
+                },
+                {
+                    id: 2,
+                    name: "Task Manager Pro",
+                    description: "A collaborative project management tool featuring drag-and-drop kanban boards, real-time updates, and team chat.",
+                    link: "#"
+                },
+                {
+                    id: 3,
+                    name: "Weather & Travel App",
+                    description: "A progressive web app providing hyper-local weather forecasts and travel recommendations based on user preferences.",
+                    link: "#"
+                }
+            ]
+        };
+
+        const Hero = ({ data }) => (
+            <header>
+                <h1>{data.name}</h1>
+                <h2 className="hero-title">{data.title}</h2>
+                <p className="hero-bio">{data.bio}</p>
+            </header>
+        );
+
+        const Skills = ({ skills }) => (
+            <div className="skills-container">
+                {skills.map((skill, index) => (
+                    <span key={index} className="skill-chip">{skill}</span>
+                ))}
+            </div>
+        );
+
+        const Experience = ({ experience }) => (
+            <div className="timeline">
+                {experience.map(job => (
+                    <div key={job.id || job.role} className="timeline-item">
+                        <h3 className="timeline-role">{job.role}</h3>
+                        <div className="timeline-company">{job.company}</div>
+                        <span className="timeline-period">{job.period}</span>
+                        <p className="timeline-desc">{job.description}</p>
+                    </div>
+                ))}
+            </div>
+        );
+
+        const Projects = ({ projects }) => (
+            <div className="projects-grid">
+                {projects.map(project => (
+                    <div key={project.id || project.name} className="project-card">
+                        <h3 className="project-name">{project.name}</h3>
+                        <p className="project-desc">{project.description}</p>
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link">
+                            View Project <span>→</span>
+                        </a>
+                    </div>
+                ))}
+            </div>
+        );
+
+        const Footer = ({ data }) => (
+            <footer>
+                <p className="footer-text">© {new Date().getFullYear()} {data.name}. All rights reserved.</p>
+                <div className="social-links">
+                    {data.github && <a href={data.github} target="_blank" rel="noopener noreferrer" className="social-link">GitHub</a>}
+                    {data.linkedin && <a href={data.linkedin} target="_blank" rel="noopener noreferrer" className="social-link">LinkedIn</a>}
+                </div>
+            </footer>
+        );
+
+        const App = () => {
+            const [data, setData] = useState(null);
+            const [loading, setLoading] = useState(true);
+            const [usingFallback, setUsingFallback] = useState(false);
+
+            useEffect(() => {
+                fetch('./resume.json')
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(jsonData => {
+                        setData(jsonData);
+                        setLoading(false);
+                    })
+                    .catch(error => {
+                        console.warn('Could not load ./resume.json. Using fallback data.', error);
+                        setData(defaultData);
+                        setUsingFallback(true);
+                        setLoading(false);
+                    });
+            }, []);
+
+            if (loading) {
+                return (
+                    <div className="loader-container">
+                        <div className="spinner"></div>
+                        Initializing Portfolio...
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container">
+                    {usingFallback && (
+                        <div className="error-banner">
+                            <strong>Notice:</strong> <code>resume.json</code> not found. Displaying placeholder data. 
+                            Create a <code>resume.json</code> file in the same directory to customize this portfolio.
+                        </div>
+                    )}
+                    
+                    <Hero data={data.personal} />
+                    
+                    {data.skills && data.skills.length > 0 && (
+                        <section>
+                            <h2 className="section-title">Skills & Technologies</h2>
+                            <Skills skills={data.skills} />
+                        </section>
+                    )}
+                    
+                    {data.experience && data.experience.length > 0 && (
+                        <section>
+                            <h2 className="section-title">Experience</h2>
+                            <Experience experience={data.experience} />
+                        </section>
+                    )}
+                    
+                    {data.projects && data.projects.length > 0 && (
+                        <section>
+                            <h2 className="section-title">Featured Projects</h2>
+                            <Projects projects={data.projects} />
+                        </section>
+                    )}
+                    
+                    <Footer data={data.personal} />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

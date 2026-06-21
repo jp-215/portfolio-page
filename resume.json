@@ -1,0 +1,55 @@
+{
+  "name": "Jesh",
+  "title": "Senior Full-Stack Software Engineer",
+  "location": "San Francisco, CA",
+  "email": "jesh@example.com",
+  "summary": "Highly adaptable Full-Stack Software Engineer with over six years of experience building and scaling responsive web applications utilizing modern JavaScript frameworks and cloud infrastructure.",
+  "skills": [
+    "JavaScript/TypeScript",
+    "React.js",
+    "Node.js",
+    "Python",
+    "PostgreSQL",
+    "AWS",
+    "Docker",
+    "GraphQL"
+  ],
+  "experience": [
+    {
+      "role": "Senior Full-Stack Developer",
+      "company": "TechHive Solutions",
+      "period": "2021 - Present",
+      "highlights": [
+        "Led a team of 4 engineers to migrate a legacy monolithic application to a microservices architecture, improving system uptime to 99.9%.",
+        "Optimized database queries and implemented Redis caching, reducing API response latency by 40%.",
+        "Mentored junior developers and established CI/CD best practices using GitHub Actions."
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "AppForge Studio",
+      "period": "2018 - 2021",
+      "highlights": [
+        "Developed and maintained critical user-facing features using React and Redux, serving over 100k daily active users.",
+        "Designed and integrated RESTful APIs with Node.js and Express, facilitating seamless third-party payment integrations."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "TaskFlow",
+      "description": "A collaborative, real-time project management tool built with React, Node.js, and Socket.io.",
+      "url": "https://github.com/jesh-dev/taskflow"
+    },
+    {
+      "name": "EcoCart",
+      "description": "An e-commerce platform focusing on sustainable goods, integrated with Stripe and featuring an automated carbon-footprint calculator.",
+      "url": "https://github.com/jesh-dev/ecocart"
+    }
+  ],
+  "socials": {
+    "github": "https://github.com/jesh-dev",
+    "linkedin": "https://linkedin.com/in/jesh-dev"
+  },
+  "bio": "I am Jesh, a full-stack software engineer passionate about building seamless applications and shipping cost-efficient AI systems. By combining robust engineering with smart optimization, I help teams leverage the power of artificial intelligence without the runaway cloud costs. I thrive at the intersection of performance and practicality, turning complex technical challenges into scalable, budget-friendly solutions."
+}
